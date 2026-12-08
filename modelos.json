@@ -1,0 +1,191 @@
+{
+ "whatsapp": "59175692189",
+ "modelos": [
+  {
+   "id": "waka-70k",
+   "nombre": "WAKA 70K",
+   "puffs": "70.000",
+   "clave": "WAKA|70K",
+   "tipo": "sabores",
+   "portada": "img/waka-70k/portada.webp",
+   "fotos": {
+    "Blueberry": "img/waka-70k/blueberry.webp",
+    "Cherry Boom": "img/waka-70k/cherry-boom.webp",
+    "Fresh Mint": "img/waka-70k/fresh-mint.webp",
+    "Grape": "img/waka-70k/grape.webp",
+    "Green Apple": "img/waka-70k/green-apple.webp",
+    "Ice Coconut Water": "img/waka-70k/ice-coconut-water.webp",
+    "Mango Ice": "img/waka-70k/mango-ice.webp",
+    "Mixed Berry": "img/waka-70k/mixed-berry.webp",
+    "Passion Fruit": "img/waka-70k/passion-fruit.webp",
+    "Peach Blueberry Raspberry": "img/waka-70k/peach-blueberry-raspberry.webp",
+    "Peach Mango Watermelon": "img/waka-70k/peach-mango-watermelon.webp",
+    "Strawberry Kiwi": "img/waka-70k/strawberry-kiwi.webp",
+    "Strawberry Mango": "img/waka-70k/strawberry-mango.webp",
+    "Strawberry": "img/waka-70k/strawberry.webp",
+    "Watermelon Bubblegum": "img/waka-70k/watermelon-bubblegum.webp",
+    "Watermelon": "img/waka-70k/watermelon.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "waka-50k",
+   "nombre": "WAKA 50K",
+   "puffs": "50.000",
+   "clave": "WAKA|50K",
+   "tipo": "sabores",
+   "portada": "img/waka-50k/portada.webp",
+   "fotos": {
+    "Blueberry Mint": "img/waka-50k/blueberry-mint.webp",
+    "Cherry Bomb": "img/waka-50k/cherry-bomb.webp",
+    "Cherry Watermelon": "img/waka-50k/cherry-watermelon.webp",
+    "Cool Mint": "img/waka-50k/cool-mint.webp",
+    "Fresh Mint": "img/waka-50k/fresh-mint.webp",
+    "Grape Strawberry": "img/waka-50k/grape-strawberry.webp",
+    "Kiwi Dragon Berry": "img/waka-50k/kiwi-dragon-berry.webp",
+    "Peach Mango Watermelon": "img/waka-50k/peach-mango-watermelon.webp",
+    "Strawberry Guava": "img/waka-50k/strawberry-guava.webp",
+    "Strawberry Kiwi": "img/waka-50k/strawberry-kiwi.webp",
+    "Watermelon Ice": "img/waka-50k/watermelon-ice.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "waka-46k",
+   "nombre": "WAKA 46K",
+   "puffs": "46.000",
+   "clave": "WAKA|46K",
+   "tipo": "sabores",
+   "portada": "img/waka-46k/portada.webp",
+   "fotos": {
+    "Banana Taffy": "img/waka-46k/banana-taffy.webp",
+    "Bluemelon": "img/waka-46k/bluemelon.webp",
+    "Fuking Fab": "img/waka-46k/fuking-fab.webp",
+    "Lemon Heads": "img/waka-46k/lemon-heads.webp",
+    "Miami Mint": "img/waka-46k/miami-mint.webp",
+    "Peach Mango Watermelon": "img/waka-46k/peach-mango-watermelon.webp",
+    "Perfect Peach": "img/waka-46k/perfect-peach.webp",
+    "Sour Apple": "img/waka-46k/sour-apple.webp",
+    "Straw Shot": "img/waka-46k/straw-shot.webp",
+    "White Grape": "img/waka-46k/white-grape.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "mosso-40k",
+   "nombre": "MOSSO 40K",
+   "puffs": "40.000",
+   "clave": "MOSSO|40K",
+   "tipo": "sabores",
+   "portada": "img/mosso-40k/portada.webp",
+   "fotos": {
+    "Blueberry Cherry Bomb Ice": "img/mosso-40k/blueberry-cherry-bomb-ice.webp",
+    "Cherry Bomb Ice": "img/mosso-40k/cherry-bomb-ice.webp",
+    "Ice Coconut Water": "img/mosso-40k/ice-coconut-water.webp",
+    "Strawberry Watermelon": "img/mosso-40k/strawberry-watermelon.webp",
+    "Watermelon Chill Ice": "img/mosso-40k/watermelon-chill-ice.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "waka-36k",
+   "nombre": "WAKA 36K",
+   "puffs": "36.000",
+   "clave": "WAKA|36K",
+   "tipo": "sabores",
+   "portada": "img/waka-36k/portada.webp",
+   "fotos": {
+    "Aqua Ice": "img/waka-36k/aqua-ice.webp",
+    "Banana Açaí": "img/waka-36k/banana-acai.webp",
+    "Blue Razz": "img/waka-36k/blue-razz.webp",
+    "Green Apple": "img/waka-36k/green-apple.webp",
+    "Icy Mint": "img/waka-36k/icy-mint.webp",
+    "Strawberry Banana": "img/waka-36k/strawberry-banana.webp",
+    "Strawberry Kiwi": "img/waka-36k/strawberry-kiwi.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "mosso-30k-dual",
+   "nombre": "MOSSO 30K Dual",
+   "puffs": "30.000",
+   "clave": "MOSSO|30K",
+   "tipo": "dual",
+   "portada": "img/mosso-30k-dual/portada.webp",
+   "fotos": {
+    "Blueberry Ice + Cherry Bomb Ice": "img/mosso-30k-dual/blueberry-ice-cherry-bomb-ice.webp",
+    "Grape Ice + Strawberry Banana": "img/mosso-30k-dual/grape-ice-strawberry-banana.webp",
+    "Ice Coconut Water + Watermelon Chill Ice": "img/mosso-30k-dual/ice-coconut-water-watermelon-chill-ice.webp",
+    "Ice Mint + Strawberry Mango": "img/mosso-30k-dual/ice-mint-strawberry-mango.webp",
+    "Strawberry Kiwi Ice + Pineapple Passion Fruit": "img/mosso-30k-dual/strawberry-kiwi-ice-pineapple-passion-fruit.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "waka-ka25-air",
+   "nombre": "WAKA KA25 Air",
+   "puffs": "25.000",
+   "clave": "WAKA|25K",
+   "tipo": "sabores",
+   "portada": "img/waka-ka25-air/portada.webp",
+   "fotos": {
+    "Açaí Ice": "img/waka-ka25-air/acai-ice.webp",
+    "Blue Razz Ice": "img/waka-ka25-air/blue-razz-ice.webp",
+    "Bubbaloo Grape": "img/waka-ka25-air/bubbaloo-grape.webp",
+    "Pineapple Ice": "img/waka-ka25-air/pineapple-ice.webp"
+   },
+   "claveBateria": null
+  },
+  {
+   "id": "kit-mosso-25k",
+   "nombre": "Kit MOSSO 25K",
+   "puffs": "25.000",
+   "clave": "MOSSO|25K",
+   "tipo": "kit",
+   "portada": "img/kit-mosso-25k/portada.webp",
+   "fotos": {
+    "Blueberry Cherry Bomb Ice": "img/kit-mosso-25k/blueberry-cherry-bomb-ice.webp",
+    "Cherry Bomb Ice": "img/kit-mosso-25k/cherry-bomb-ice.webp",
+    "Ice Coconut Water Ice": "img/kit-mosso-25k/ice-coconut-water-ice.webp",
+    "Strawberry Kiwi Ice": "img/kit-mosso-25k/strawberry-kiwi-ice.webp",
+    "Watermelon Chill Ice": "img/kit-mosso-25k/watermelon-chill-ice.webp"
+   },
+   "bateria": "img/kit-mosso-25k/bateria.webp",
+   "claveBateria": "MOSSO|B"
+  },
+  {
+   "id": "waka-creator",
+   "nombre": "WAKA Creator",
+   "puffs": "20.000",
+   "clave": "WAKA|20K",
+   "tipo": "kit",
+   "portada": "img/waka-creator/portada.webp",
+   "fotos": {
+    "Grape Ice": "img/waka-creator/grape-ice.webp",
+    "Ice Mint": "img/waka-creator/ice-mint.webp",
+    "Passion Fruit Guava": "img/waka-creator/passion-fruit-guava.webp",
+    "Strawberry Grape": "img/waka-creator/strawberry-grape.webp",
+    "Strawberry Kiwi": "img/waka-creator/strawberry-kiwi.webp",
+    "Watermelon Ice": "img/waka-creator/watermelon-ice.webp"
+   },
+   "claveBateria": "WAKA|B"
+  },
+  {
+   "id": "waka-solo-2",
+   "nombre": "WAKA Solo 2",
+   "puffs": "3.500",
+   "clave": "WAKA|3,5K",
+   "tipo": "sabores",
+   "portada": "img/waka-solo-2/portada.webp",
+   "fotos": {
+    "Blueberry Splash": "img/waka-solo-2/blueberry-splash.webp",
+    "Dark Cherry": "img/waka-solo-2/dark-cherry.webp",
+    "Grape": "img/waka-solo-2/grape.webp",
+    "Strawberry Kiwi": "img/waka-solo-2/strawberry-kiwi.webp",
+    "Triple Mango": "img/waka-solo-2/triple-mango.webp",
+    "Watermelon Chill": "img/waka-solo-2/watermelon-chill.webp"
+   },
+   "claveBateria": null
+  }
+ ]
+}

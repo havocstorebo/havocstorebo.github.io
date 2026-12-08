@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havoc Store · Catálogo</title>
+<meta name="claude:search" content="Catálogo en línea de una tienda de vapes desechables con modelos WAKA y MOSSO. El cliente elige un modelo, ve los sabores con stock, foto y precio, arma su pedido y lo envía por WhatsApp. Diseño oscuro tipo vitrina iluminada, con tarjetas de producto y un carrito de pedido.">
+<meta name="description" content="Catálogo de Havoc Store: elegí tu vape WAKA o MOSSO, mirá los sabores disponibles y pedí por WhatsApp. Venta solo a mayores de 18.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Havoc Store · Catálogo">
+<meta property="og:description" content="Elegí tu modelo, mirá los sabores disponibles y pedí por WhatsApp. Solo +18.">
+<meta property="og:image" content="https://havocstore.github.io/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda nocturna, segura y directa; frases cortas en voseo.
+   IDEA: una vitrina iluminada — cada modelo sobre su pedestal, como en las fotos.
+   PICTURE: la grilla de modelos con sus fotos ES la imagen; arriba solo el logo y el título.
+   COLOUR/TYPE: negro #070707, crema de la marca #efe6d6, gris #8f8d88; verde WhatsApp solo en el botón de enviar. Chakra Petch (cortes angulares como el logo) + Manrope.
+   LAYOUT: grilla 2 col en celular, 3–4 en pantalla; hoja de sabores que sube desde abajo; barra de pedido fija abajo. */
+:root{color-scheme:dark;--bg:#070707;--card:#121211;--line:#262523;--ink:#efe6d6;--mute:#8f8d88;--wa:#25d366;--warn:#ffb347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:"Chakra Petch",Manrope,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top img{height:34px;width:auto;display:block}
+.age{border:1px solid var(--ink);border-radius:999px;font-size:13px;padding:2px 10px;font-weight:700}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px}
+.cartbtn b{background:var(--ink);color:var(--bg);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+</style>
+<header class="top"><div class="wrap">
+  <img src="img/logo.webp" alt="Havoc Store" width="89" height="34">
+  <span class="age" title="Venta solo a mayores de 18 años">+18</span>
+  <button class="cartbtn" id="openCart" aria-label="Ver mi pedido"><span>Mi pedido</span><b id="cartCount">0</b></button>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(24px,4vw,48px);padding-bottom:8px}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="hero wrap">
+  <h1>Elegí tu modelo</h1>
+  <p id="sub">Cargando el stock de hoy…</p>
+  <div class="chips" role="group" aria-label="Filtrar por marca">
+    <button class="chip" data-f="" aria-pressed="true">Todos</button>
+    <button class="chip" data-f="WAKA" aria-pressed="false">WAKA</button>
+    <button class="chip" data-f="MOSSO" aria-pressed="false">MOSSO</button>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;padding:16px 0 32px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#4a4843}
+.card .ph{aspect-ratio:4/5;background:#000;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tag{position:absolute;left:10px;top:10px;background:rgba(7,7,7,.8);border:1px solid var(--line);border-radius:999px;font-size:13px;padding:2px 10px}
+.card .tx{padding:12px 14px 14px;display:grid;gap:4px}
+.card h2{font-size:20px}
+.card .meta{color:var(--mute);font-size:14px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.card .price{font-family:"Chakra Petch",Manrope,sans-serif;font-weight:700;font-size:18px}
+.card .go{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sk{background:linear-gradient(90deg,#121211,#1b1a19,#121211);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:18px;aspect-ratio:4/6}
+@keyframes sh{to{background-position:-200% 0}}
+.out{color:var(--mute);font-size:14px;padding:0 0 28px}
+.err{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+</style>
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <p class="out" id="out"></p>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.foot img{height:40px;width:40px;border-radius:50%}
+</style>
+<footer class="foot"><div class="wrap">
+  <img src="img/icono.png" alt="" width="40" height="40">
+  <span>Venta exclusiva para mayores de 18 años.</span>
+  <span>Pedidos por WhatsApp: <a href="https://wa.me/59175692189" target="_blank" rel="noopener">+591 7569 2189</a></span>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(7,7,7,.95) 35%);pointer-events:none;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar button{pointer-events:auto;width:min(100%,560px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border:0;border-radius:14px;min-height:56px;padding:0 20px;font-weight:700;font-size:16px}
+</style>
+<div class="bar" id="bar"><button id="barBtn"><span id="barTxt">1 producto</span><span>Ver pedido · <span class="price" id="barTot">Bs 0</span></span></button></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.sheet .pn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,880px);max-height:92dvh;overflow:auto;background:#0d0d0c;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;animation:up .25s ease-out;overscroll-behavior:contain}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+.pn .hd{display:flex;gap:16px;align-items:center;padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d0d0c;z-index:2}
+.pn .hd img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none;background:#000}
+.pn .hd h2{font-size:clamp(22px,4vw,30px)}
+.pn .hd p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:22px;line-height:1}
+.pn .bd{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.pn h3{font-size:17px;margin:4px 0 12px;color:var(--mute);font-family:Manrope;font-weight:700}
+.flv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:20px}
+@media(max-width:600px){.flv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fl.sel{border-color:var(--ink)}
+.fl .ph{aspect-ratio:1;background:#000;position:relative}
+.fl .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fl .low{position:absolute;right:8px;top:8px;background:var(--warn);color:#1a1000;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px}
+.fl .tx{padding:10px 12px 12px;display:grid;gap:8px;flex:1}
+.fl b{font-size:15px;line-height:1.25}
+.fl .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;flex-wrap:wrap}
+.add{min-height:44px;border-radius:12px;border:1px solid var(--ink);background:none;padding:0 14px;font-weight:700}
+.add.on{background:var(--ink);color:var(--bg)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px}
+.qty button{width:40px;height:44px;border:0;background:none;font-size:20px}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+</style>
+<div class="sheet" id="model" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="bg" data-close></div>
+  <div class="pn">
+    <div class="hd"><img id="mImg" alt=""><div><h2 id="mTitle">Modelo</h2><p id="mMeta"></p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+    <div class="bd" id="mBody"></div>
+  </div>
+</div>
+
+<style>
+.cart .li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart .li img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#000}
+.cart .li small{display:block;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-family:"Chakra Petch",Manrope,sans-serif;font-weight:700;font-size:22px;padding:16px 0}
+.cart label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.cart input{width:100%;font:16px Manrope;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:56px;border-radius:14px;background:var(--wa);color:#03170a;font-weight:700;font-size:17px;text-decoration:none}
+.send svg{width:22px;height:22px}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:center}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+.link{background:none;border:0;text-decoration:underline;padding:8px 0;color:var(--mute)}
+</style>
+<div class="sheet cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="bg" data-close></div>
+  <div class="pn">
+    <div class="hd"><div><h2 id="cTitle">Tu pedido</h2><p>Revisalo y envialo por WhatsApp</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+    <div class="bd" id="cBody"></div>
+  </div>
+</div>
+
+<style>
+.gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;place-items:center;padding:24px;text-align:center}
+.gate.on{display:grid}
+.gate img{width:min(70vw,320px);height:auto}
+.gate h2{font-size:clamp(26px,5vw,36px);margin:22px 0 8px}
+.gate p{color:var(--mute);margin:0 0 24px}
+.gate .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gate button{min-height:52px;border-radius:14px;padding:0 26px;font-weight:700;border:1px solid var(--ink);background:none}
+.gate button.y{background:var(--ink);color:var(--bg)}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div><img src="img/logo.webp" alt="Havoc Store" width="320" height="122">
+  <h2 id="gTitle">¿Sos mayor de 18 años?</h2>
+  <p id="gTxt">Este catálogo es solo para mayores de edad.</p>
+  <div class="bt"><button class="y" id="gYes">Sí, tengo 18 o más</button><button id="gNo">No</button></div></div>
+</div>
+
+<script src="core.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bs = n => 'Bs ' + (Math.round(n * 100) / 100).toLocaleString('es-BO');
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+let WA = '59175692189', MODELS = [], filter = '', cart = store.get('havoc-pedido') || {}, form = store.get('havoc-datos') || {nombre:'', zona:''};
+const items = {}; // id -> item
+
+/* edad */
+if (!store.get('havoc-18')) $('#gate').classList.add('on');
+$('#gYes').onclick = () => { store.set('havoc-18', true); $('#gate').classList.remove('on'); };
+$('#gNo').onclick = () => { $('#gTitle').textContent = 'Gracias por tu honestidad'; $('#gTxt').textContent = 'No podemos mostrarte el catálogo.'; $('.gate .bt').remove(); };
+
+/* carga */
+Promise.all(['modelos.json', 'inventario.json'].map(u => fetch(u + '?v=' + Date.now()).then(r => { if (!r.ok) throw new Error(u); return r.json(); })))
+  .then(([cfg, inv]) => {
+    WA = cfg.whatsapp || WA;
+    MODELS = HavocCore.build(cfg, inv);
+    MODELS.forEach(m => {
+      m.items.forEach(i => { i.id = m.id + '/' + i.nombre; i.model = m; items[i.id] = i; });
+      if (m.bateria) { const b = m.bateria; b.id = m.id + '/bateria'; b.model = m; items[b.id] = b; }
+    });
+    for (const id in cart) { const it = items[id]; if (!it) delete cart[id]; else cart[id] = Math.min(cart[id], it.stock); if (!cart[id]) delete cart[id]; }
+    const d = new Date(inv.actualizado);
+    $('#sub').textContent = isNaN(d) ? 'Solo se muestran sabores con stock.' :
+      'Stock actualizado el ' + d.toLocaleDateString('es-BO', {day:'numeric', month:'long'}) + ' a las ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '. Solo se muestran sabores disponibles.';
+    renderGrid(); syncCart(); route();
+  })
+  .catch(() => { $('#grid').innerHTML = '<div class="err">No pudimos cargar el catálogo. Recargá la página o escribinos por WhatsApp al +591 7569 2189.</div>'; $('#sub').textContent = ''; });
+
+const avail = m => m.items.length || m.bateria;
+function renderGrid() {
+  const list = MODELS.filter(m => avail(m) && (!filter || m.clave.startsWith(filter)));
+  $('#grid').innerHTML = list.map(m => {
+    const n = m.items.length, label = m.tipo === 'dual' ? (n === 1 ? 'combinación' : 'combinaciones') : (n === 1 ? 'sabor' : 'sabores');
+    const price = m.min ? (m.min === m.max ? bs(m.min) : 'desde ' + bs(m.min)) : bs(m.bateria.precio);
+    return `<button class="card" data-m="${esc(m.id)}"><div class="ph"><img src="${esc(m.portada)}" alt="${esc(m.nombre)}" loading="lazy"><span class="tag">${esc(m.puffs)} puffs</span></div>
+      <div class="tx"><h2>${esc(m.nombre)}</h2><span class="meta">${n ? n + ' ' + label + ' disponibles' : 'Solo batería disponible'}</span>
+      <div class="row"><span class="price">${price}</span><span class="go">Ver sabores</span></div></div></button>`;
+  }).join('') || '<div class="err">No hay modelos disponibles de esta marca por ahora.</div>';
+  const gone = MODELS.filter(m => !avail(m)).map(m => m.nombre);
+  $('#out').textContent = gone.length ? 'Agotados por ahora: ' + gone.join(', ') + '.' : '';
+}
+
+function itemCard(i, alt) {
+  const q = cart[i.id] || 0;
+  return `<div class="fl${q ? ' sel' : ''}"><div class="ph"><img src="${esc(i.src)}" alt="${esc(alt || i.nombre)}" loading="lazy">${i.stock === 1 ? '<span class="low">Última unidad</span>' : ''}</div>
+    <div class="tx"><b>${esc(i.nombre)}</b><div class="ft"><span class="price">${bs(i.precio)}</span>${q ?
+      `<div class="qty"><button data-q="-1" data-i="${esc(i.id)}" aria-label="Quitar uno">−</button><span>${q}</span><button data-q="1" data-i="${esc(i.id)}" aria-label="Agregar uno" ${q >= i.stock ? 'disabled' : ''}>+</button></div>` :
+      `<button class="add" data-q="1" data-i="${esc(i.id)}">Agregar</button>`}</div></div></div>`;
+}
+let current = null;
+function openModel(m) {
+  current = m;
+  $('#mImg').src = m.portada; $('#mTitle').textContent = m.nombre;
+  $('#mMeta').textContent = m.puffs + ' puffs' + (m.min ? ' · ' + (m.min === m.max ? bs(m.min) : 'desde ' + bs(m.min)) : '');
+  renderModel(); open('#model');
+  if (location.hash !== '#' + m.id) history.replaceState(null, '', '#' + m.id);
+}
+function renderModel() {
+  const m = current; if (!m) return;
+  const t = m.tipo === 'dual' ? 'Combinaciones disponibles (2 sabores en 1)' : m.tipo === 'kit' ? 'Cartuchos disponibles' : 'Sabores disponibles';
+  let h = m.items.length ? `<h3>${t}</h3><div class="flv">${m.items.map(i => itemCard(i, m.nombre + ' ' + i.nombre)).join('')}</div>` : '';
+  if (m.bateria) h += `<h3>Batería (se compra una vez y le cambiás el cartucho)</h3><div class="flv">${itemCard(m.bateria)}</div>`;
+  $('#mBody').innerHTML = h;
+}
+
+function msg() {
+  const ids = Object.keys(cart); let tot = 0;
+  const lines = ids.map(id => { const i = items[id], q = cart[id]; tot += q * i.precio; return `• ${q} x ${i.model.nombre}${i.id.endsWith('/bateria') ? ' (batería)' : ' · ' + i.nombre} — ${bs(q * i.precio)}`; });
+  let t = 'Hola Havoc Store, quiero hacer este pedido:\n' + lines.join('\n') + '\nTotal: ' + bs(tot);
+  if (form.nombre.trim()) t += '\nNombre: ' + form.nombre.trim();
+  if (form.zona.trim()) t += '\nEntrega en: ' + form.zona.trim();
+  return { t, tot };
+}
+function renderCart() {
+  const ids = Object.keys(cart);
+  if (!ids.length) { $('#cBody').innerHTML = '<p class="empty">Todavía no agregaste nada. Elegí un modelo y tocá “Agregar” en el sabor que querés.</p>'; return; }
+  const { t, tot } = msg();
+  $('#cBody').innerHTML = ids.map(id => { const i = items[id], q = cart[id];
+    return `<div class="li"><img src="${esc(i.src)}" alt=""><div><b>${esc(i.model.nombre)}</b><small>${esc(i.id.endsWith('/bateria') ? 'Batería' : i.nombre)} · ${bs(i.precio)} c/u</small></div>
+      <div class="qty"><button data-q="-1" data-i="${esc(id)}" aria-label="Quitar uno">−</button><span>${q}</span><button data-q="1" data-i="${esc(id)}" aria-label="Agregar uno" ${q >= i.stock ? 'disabled' : ''}>+</button></div></div>`; }).join('') +
+    `<div class="tot"><span>Total</span><span class="price">${bs(tot)}</span></div>
+     <label for="fN">Tu nombre (opcional)</label><input id="fN" autocomplete="name" value="${esc(form.nombre)}">
+     <label for="fZ">Zona o dirección de entrega (opcional)</label><input id="fZ" value="${esc(form.zona)}">
+     <a class="send" id="send" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Enviar pedido por WhatsApp</a>
+     <p class="note">Se abre WhatsApp con tu pedido ya escrito. Te confirmamos stock, entrega y pago por ahí.</p>
+     <p style="text-align:center"><button class="link" id="clear">Vaciar pedido</button></p>`;
+}
+function syncCart() {
+  store.set('havoc-pedido', cart);
+  const ids = Object.keys(cart), n = ids.reduce((a, id) => a + cart[id], 0), { tot } = msg();
+  $('#cartCount').textContent = n;
+  $('#barTxt').textContent = n + (n === 1 ? ' producto' : ' productos');
+  $('#barTot').textContent = bs(tot);
+  $('#bar').classList.toggle('on', n > 0 && !$('#cart').classList.contains('on'));
+}
+function change(id, d) {
+  const i = items[id]; if (!i) return;
+  const q = Math.max(0, Math.min(i.stock, (cart[id] || 0) + d));
+  if (q) cart[id] = q; else delete cart[id];
+  syncCart(); renderModel(); if ($('#cart').classList.contains('on')) renderCart();
+}
+
+let lastFocus = null;
+function open(sel) { lastFocus = document.activeElement; document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); $(sel).classList.add('on'); document.body.style.overflow = 'hidden'; $(sel + ' .x').focus(); syncCart(); }
+function close() {
+  const wasModel = $('#model').classList.contains('on');
+  document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); document.body.style.overflow = '';
+  if (wasModel) { current = null; history.replaceState(null, '', location.pathname + location.search); }
+  syncCart(); if (lastFocus) lastFocus.focus();
+}
+function openCart() { renderCart(); open('#cart'); }
+function route() { const id = location.hash.slice(1); const m = MODELS.find(x => x.id === id && avail(x)); if (m) openModel(m); }
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-m]'); if (c) { const m = MODELS.find(x => x.id === c.dataset.m); if (m) openModel(m); return; }
+  const q = e.target.closest('[data-q]'); if (q) { change(q.dataset.i, +q.dataset.q); return; }
+  if (e.target.closest('[data-close]')) { close(); return; }
+  const f = e.target.closest('.chip'); if (f) { filter = f.dataset.f; document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b === f)); renderGrid(); return; }
+  if (e.target.closest('#clear')) { cart = {}; syncCart(); renderCart(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'fN' || e.target.id === 'fZ') {
+    form[e.target.id === 'fN' ? 'nombre' : 'zona'] = e.target.value; store.set('havoc-datos', form);
+    const s = $('#send'); if (s) s.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg().t);
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+$('#openCart').onclick = openCart; $('#barBtn').onclick = openCart;
+window.addEventListener('hashchange', route);
+}
+</script>
+</body>
+</html>
