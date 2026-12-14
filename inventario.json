@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-13T00:15:27-04:00","filas":[
+{"actualizado":"2026-12-14T00:15:25-04:00","filas":[
 ["WAKA", "36K", "Blue Razz", "Bs 190,00", "-"],
 ["WAKA", "36K", "Strawberry Banana", "Bs 190,00", "-"],
 ["WAKA", "36K", "Green Apple", "Bs 190,00", "-"],
@@ -49,7 +49,7 @@
 ["WAKA", "70K", "mixes berry", "Bs 199,00", "-"],
 ["WAKA", "70K", "strawberry mango", "Bs 199,00", "1"],
 ["WAKA", "70K", "blueberry", "Bs 199,00", "-"],
-["WAKA", "70K", "strawberry kiwi", "Bs 199,00", "1"],
+["WAKA", "70K", "strawberry kiwi", "Bs 199,00", "-"],
 ["WAKA", "70K", "peach blueberry raspeberry", "Bs 199,00", "1"],
 ["WAKA", "70K", "mango ice", "Bs 199,00", "-"],
 ["WAKA", "70K", "watermelom blubblegum", "Bs 199,00", "-"],
@@ -75,6 +75,6 @@
 ["WAKA", "25K", "acai ice", "Bs 150,00", "1"],
 ["WAKA", "25K", "bobalo grape", "Bs 150,00", "1"],
 ["WAKA", "25K", "pineapple ice", "Bs 150,00", "1"],
-["WAKA", "70K", "ice coconut water", "Bs 199,00", "1"],
+["WAKA", "70K", "ice coconut water", "Bs 199,00", "-"],
 ["WAKA", "50K", "bubbaloo grape", "Bs 185,00", "-"]
 ]}
