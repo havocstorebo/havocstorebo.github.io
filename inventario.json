@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-15T00:15:18-04:00","filas":[
+{"actualizado":"2026-12-16T00:15:49-04:00","filas":[
 ["WAKA", "36K", "Blue Razz", "Bs 190,00", "-"],
 ["WAKA", "36K", "Strawberry Banana", "Bs 190,00", "-"],
 ["WAKA", "36K", "Green Apple", "Bs 190,00", "-"],
@@ -12,7 +12,7 @@
 ["WAKA", "50K", "Blueberry Mint", "Bs 185,00", "1"],
 ["WAKA", "50K", "Grape Strawberry", "Bs 185,00", "-"],
 ["WAKA", "50K", "Kiwi Dragon Berry", "Bs 185,00", "-"],
-["WAKA", "50K", "Strawberry Guava", "Bs 185,00", "1"],
+["WAKA", "50K", "Strawberry Guava", "Bs 185,00", "-"],
 ["WAKA", "50K", "Peach Mango Watermelon", "Bs 185,00", "1"],
 ["WAKA", "50K", "Watermelon Ice", "Bs 185,00", "-"],
 ["WAKA", "70K", "Fresh Mint", "Bs 199,00", "-"],
@@ -53,7 +53,7 @@
 ["WAKA", "70K", "peach blueberry raspeberry", "Bs 199,00", "1"],
 ["WAKA", "70K", "mango ice", "Bs 199,00", "-"],
 ["WAKA", "70K", "watermelom blubblegum", "Bs 199,00", "-"],
-["WAKA", "70K", "peach mango wtermeom", "Bs 199,00", "1"],
+["WAKA", "70K", "peach mango wtermeom", "Bs 199,00", "-"],
 ["MOSSO", "40K", "watermelom chill ice", "Bs 199,00", "-"],
 ["MOSSO", "40K", "strawberry watermelon", "Bs 199,00", "-"],
 ["MOSSO", "40K", "blueberry cherry bomb ice", "Bs 199,00", "-"],
@@ -73,7 +73,7 @@
 ["WAKA", "50K", "cherry bomb ", "Bs 185,00", "-"],
 ["WAKA", "25K", "blue razz ice", "Bs 150,00", "-"],
 ["WAKA", "25K", "acai ice", "Bs 150,00", "1"],
-["WAKA", "25K", "bobalo grape", "Bs 150,00", "1"],
+["WAKA", "25K", "bobalo grape", "Bs 150,00", "-"],
 ["WAKA", "25K", "pineapple ice", "Bs 150,00", "1"],
 ["WAKA", "70K", "ice coconut water", "Bs 199,00", "-"],
 ["WAKA", "50K", "bubbaloo grape", "Bs 185,00", "-"]
